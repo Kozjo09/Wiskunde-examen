@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiskunde-examen – Samenvatting H1, H4 &amp; H5</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1b2433; --muted:#5b6577;
+    --accent:#2f6fed; --accent-dark:#1e4fbd; --green:#0f9d76; --green-dark:#0a7a5b;
+    --line:#e2e8f0; --soft:#f8fafc; --radius:16px;
+    --shadow:0 10px 30px rgba(23,37,68,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+  .hero{background:linear-gradient(135deg,#12264d 0%,#1e4fbd 55%,#2f6fed 100%);color:#fff;padding:44px 20px 38px}
+  .hero-inner{max-width:1240px;margin:0 auto}
+  .hero .kicker{display:inline-block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.15}
+  .hero p{margin:0;max-width:760px;color:#dbe6ff}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;font-size:.9rem}
+  .hero-meta span{background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px}
+  .progresswrap{display:flex;align-items:center;gap:12px;margin-top:22px;max-width:520px}
+  .progresswrap progress{flex:1;height:12px;border-radius:999px;overflow:hidden;appearance:none;border:none;background:rgba(255,255,255,.22)}
+  .progresswrap progress::-webkit-progress-bar{background:rgba(255,255,255,.22);border-radius:999px}
+  .progresswrap progress::-webkit-progress-value{background:#7ef0c2;border-radius:999px}
+  .progresswrap progress::-moz-progress-bar{background:#7ef0c2;border-radius:999px}
+  #progressText{font-size:.85rem;font-weight:600;white-space:nowrap}
+  .layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:252px minmax(0,1fr);gap:30px;padding:26px 20px 90px}
+  .toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow)}
+  .toc h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+  .toc ul{list-style:none;margin:0 0 14px;padding:0}
+  .toc li{margin:2px 0}
+  .toc a{display:block;padding:5px 9px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.9rem;line-height:1.35}
+  .toc a:hover{background:#eef3ff;color:var(--accent-dark)}
+  .toc a.active{background:var(--accent);color:#fff}
+  .toc .chapter-link{font-weight:700}
+  .toc .sub{padding-left:22px;font-size:.85rem;color:var(--muted)}
+  .toc .sub.active{color:#fff}
+  .actions{display:flex;flex-direction:column;gap:8px;margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+  .btn{border:1px solid var(--line);background:#f5f8ff;color:var(--accent-dark);border-radius:10px;padding:8px 10px;font-size:.85rem;font-weight:600;cursor:pointer;text-align:center}
+  .btn:hover{background:#e7efff}
+  main{min-width:0}
+  .chapter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 28px 26px;margin-bottom:28px;scroll-margin-top:16px}
+  .chapter-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:999px;margin:20px 0 8px}
+  .chapter > h2{margin:0 0 4px;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2}
+  .chapter-intro{color:var(--muted);margin:0 0 8px;max-width:820px}
+  .topic{border-top:1px solid var(--line);padding-top:22px;margin-top:24px;scroll-margin-top:16px}
+  .topic-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+  .topic h3{margin:0;font-size:1.22rem;color:var(--accent-dark)}
+  .done{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:999px;cursor:pointer;user-select:none}
+  .done input{accent-color:var(--green);width:15px;height:15px;margin:0;cursor:pointer}
+  .formula{background:#f2f6ff;border:1px solid #dbe5ff;border-radius:12px;padding:14px 16px;margin:14px 0;text-align:center;font-size:1.12rem;line-height:1.9;overflow-x:auto}
+  .formula small{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;text-align:center}
+  .callout{border-radius:12px;padding:14px 16px;margin:14px 0;border-left:4px solid var(--accent);background:#eef4ff}
+  .callout h4{margin:0 0 6px;font-size:.95rem;letter-spacing:.02em}
+  .callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+  .callout.uitleg{background:#eef4ff;border-left-color:var(--accent)}
+  .callout.stappen{background:#ecfdf5;border-left-color:var(--green)}
+  .callout.letop{background:#fffbeb;border-left-color:#d97706}
+  .callout.onthoud{background:#f5f0ff;border-left-color:#7c3aed}
+  .callout.stappen ol{margin:6px 0 0;padding-left:22px}
+  .callout.stappen li{margin:4px 0}
+  .callout.uitleg ul,.callout.letop ul,.callout.onthoud ul{margin:6px 0 0;padding-left:22px}
+  .example{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .example h4{margin:0 0 8px;font-size:.95rem;color:var(--green-dark)}
+  .example p:last-child{margin-bottom:0}
+  .exercise{border:1px solid #cfe0ff;background:#fbfdff;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .exercise p:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  details.solution{margin-top:10px;border:1px solid #cfe0ff;border-radius:10px;background:#fff}
+  details.solution summary{cursor:pointer;padding:8px 12px;font-size:.88rem;font-weight:700;color:var(--accent-dark)}
+  details.solution summary:hover{color:var(--accent)}
+  details.solution[open] summary{border-bottom:1px solid #e3ecff}
+  details.solution .answer{padding:10px 14px;font-size:.95rem}
+  details.solution .answer p:last-child{margin-bottom:0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:14px 0}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h4{margin:0 0 6px;font-size:.95rem;color:var(--accent-dark)}
+  .card p:last-child,.card ul:last-child{margin-bottom:0}
+  .card ul{margin:6px 0 0;padding-left:20px}
+  .table-wrap{overflow-x:auto;margin:14px 0}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#edf3ff;font-weight:700}
+  tr:nth-child(even) td{background:#fbfcff}
+  td.center,th.center{text-align:center}
+  .small{font-size:.86rem;color:var(--muted)}
+  .divider{height:1px;background:var(--line);margin:22px 0}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+  .gallery a{text-decoration:none;color:var(--ink)}
+  .gallery figure{margin:0;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .gallery img{display:block;width:100%;height:110px;object-fit:cover}
+  .gallery figcaption{font-size:.72rem;color:var(--muted);padding:6px 8px;line-height:1.35}
+  footer{max-width:1240px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:.85rem;text-align:center}
+  .toplink{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#fff;text-decoration:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(47,111,237,.35);font-size:1.2rem;z-index:50}
+  @media (max-width:960px){
+    .layout{grid-template-columns:1fr;padding-top:18px}
+    .toc{position:static;max-height:none;display:block}
+    .toc ul{display:flex;flex-wrap:wrap;gap:4px}
+    .toc li{margin:0}
+    .toc .sub{padding-left:9px}
+    .chapter{padding:6px 18px 22px}
+  }
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .hero{padding:20px;background:#fff;color:#000;border-bottom:2px solid #000}
+    .hero p{color:#333}
+    .hero .kicker,.hero-meta,.progresswrap{display:none}
+    .layout{display:block;max-width:none;padding:0}
+    .toc,.toplink,.done,.actions,.gallery{display:none!important}
+    .chapter{box-shadow:none;border:none;padding:0;margin:20px 0}
+    .topic{break-inside:avoid-page}
+    details.solution{border:1px solid #bbb}
+    details.solution:not([open]) > .answer{display:block!important}
+    details.solution > summary{list-style:none}
+    details.solution > summary::marker{content:""}
+    details.solution > summary::before{content:"Oplossing: "}
+    .formula,.example,.callout,.card{break-inside:avoid}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">Studiegids · Wiskunde</span>
+    <h1>Samenvatting: kenmerken van functies, wortelfuncties &amp; exponentiële en logaritmische functies</h1>
+    <p>Gebaseerd op de 35 screenshots van het handboek. Alles stap voor stap: uitleg, stappenplannen, uitgewerkte voorbeelden en oefeningen met uitklapbare oplossingen.</p>
+    <div class="hero-meta">
+      <span>Hoofdstuk 1 · Kenmerken van functies</span>
+      <span>Hoofdstuk 4 · n-demachtswortelfuncties</span>
+      <span>Hoofdstuk 5 · Exponentiële en logaritmische functies</span>
+    </div>
+    <div class="progresswrap">
+      <progress id="progressBar" value="0" max="100"></progress>
+      <span id="progressText">0% geleerd</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <nav class="toc" aria-label="Inhoudstafel">
+    <h2>Inhoud</h2>
+    <ul>
+      <li><a class="chapter-link" href="#h1">Hoofdstuk 1 · Kenmerken van functies</a></li>
+      <li><a class="sub" href="#s11">1.1 Verbanden en functies</a></li>
+      <li><a class="sub" href="#s12">1.2 Kenmerken van functies</a></li>
+      <li><a class="sub" href="#s13">1.3 Grafisch oplossen</a></li>
+      <li><a class="sub" href="#s14">1.4 Transformaties van grafieken</a></li>
+      <li><a class="chapter-link" href="#h4">Hoofdstuk 4 · n-demachtswortels</a></li>
+      <li><a class="sub" href="#s41">4.1 Machten met rationale exponenten</a></li>
+      <li><a class="sub" href="#s42">4.2 n-demachtswortelfuncties</a></li>
+      <li><a class="chapter-link" href="#h5">Hoofdstuk 5 · Exponentieel &amp; logaritmisch</a></li>
+      <li><a class="sub" href="#s51">5.1 Groeimodellen</a></li>
+      <li><a class="sub" href="#s52">5.2 Exponentiële functies</a></li>
+      <li><a class="sub" href="#s53">5.3 Logaritmen</a></li>
+      <li><a class="sub" href="#s54">5.4 Logaritmische functies</a></li>
+      <li><a class="sub" href="#s55">5.5 Exponentiële vergelijkingen</a></li>
+      <li><a class="sub" href="#s56">5.6 Trendlijn</a></li>
+      <li><a class="chapter-link" href="#formuleblad">Formuleblad</a></li>
+      <li><a class="chapter-link" href="#bronnen">Originele screenshots</a></li>
+    </ul>
+    <div class="actions">
+      <button class="btn" id="toggleSolutions" type="button">Alle oplossingen tonen</button>
+      <button class="btn" id="resetProgress" type="button">Voortgang resetten</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="chapter" id="h1">
+      <span class="chapter-label">Hoofdstuk 1</span>
+      <h2>Kenmerken van functies</h2>
+      <p class="chapter-intro">Je leert wat een functie is, hoe je ze noteert en hoe je alle kenmerken van een grafiek systematisch afleest: domein, bereik, nulwaarden, extrema, symmetrie, asymptoten en periodiciteit. Daarna los je vergelijkingen en ongelijkheden grafisch op en leer je grafieken transformeren.</p>
+
+      <section class="topic" id="s11">
+        <div class="topic-head">
+          <h3>1.1 Verbanden en functies</h3>
+          <label class="done"><input type="checkbox" data-key="1.1"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Een <strong>verband tussen twee variabelen</strong> kan op vier manieren voorgesteld worden: met een <strong>verwoording</strong>, een <strong>formule</strong>, een <strong>tabel</strong> of een <strong>grafiek</strong>.</p>
+          <ul>
+            <li>De variabele die je zelf mag kiezen, is de <strong>onafhankelijke variabele</strong> (de invoer, meestal <em>x</em>).</li>
+            <li>De variabele die je daarmee berekent, is de <strong>afhankelijke variabele</strong> (de uitvoer, meestal <em>y</em>).</li>
+          </ul>
+          <p>Een <strong>functie</strong> is een verband waarbij elke waarde van de onafhankelijke variabele <strong>hoogstens één</strong> waarde van de afhankelijke variabele heeft. Je kan een functie zien als een <em>input-outputmachine</em>: je steekt er een x in en krijgt precies één y uit.</p>
+        </div>
+
+        <div class="formula">
+          <strong>f(x) = 2x³ + 1</strong> &nbsp;betekent hetzelfde als&nbsp; <strong>y = 2x³ + 1</strong>
+          <small>f is de naam van de functie, x is de onafhankelijke variabele, f(x) is de functiewaarde (het beeld).</small>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op: functie of geen functie?</h4>
+          <ul>
+            <li><strong>Elke functie</strong> is een verband tussen twee variabelen.</li>
+            <li><strong>Niet elk verband</strong> is een functie. Zo is het verband tussen een getal en zijn vierkantswortels geen functie: bij 9 horen twee wortels (3 en −3).</li>
+            <li>De <strong>verticale lijntest</strong>: als elke verticale rechte de grafiek in <strong>hoogstens één punt</strong> snijdt, is het een functie.</li>
+          </ul>
+        </div>
+
+        <h4>Begrippen: functiewaarde, beeld en origineel</h4>
+        <div class="grid2">
+          <div class="card">
+            <h4>Functiewaarde of beeld</h4>
+            <p>Als <em>f(a) = b</em>, dan is <em>b</em> de <strong>functiewaarde</strong> (of het <strong>beeld</strong>) van <em>a</em>. Je vult <em>a</em> in in het voorschrift.</p>
+          </div>
+          <div class="card">
+            <h4>Origineel</h4>
+            <p>We zeggen dan ook dat <em>a</em> een <strong>origineel</strong> is van <em>b</em>. Om originelen te vinden, los je de vergelijking <em>f(x) = b</em> op.</p>
+          </div>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: is een verband een functie?</h4>
+          <ol>
+            <li>Kijk in de <strong>tabel</strong>: komt elke x-waarde maar één keer voor (of toch met steeds dezelfde y)? Dan is het een functie.</li>
+            <li>Trek bij de <strong>grafiek</strong> denkbeeldige verticale lijnen. Raakt een verticale lijn de grafiek in meer dan één punt? Dan is het <strong>geen</strong> functie.</li>
+            <li>Bij een <strong>formule</strong>: kan je voor elke x maar één y uitrekenen? Let op tekens zoals ± die twee uitkomsten geven.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld</h4>
+          <p>Voor de functie met voorschrift <strong>f(x) = x³ − 2x</strong> geldt:</p>
+          <p>f(2) = 2³ − 2 · 2 = 8 − 4 = <strong>4</strong> &nbsp; (dus 2 is een origineel van 4)</p>
+          <p>f(−1) = (−1)³ − 2 · (−1) = −1 + 2 = <strong>1</strong></p>
+          <p>De originelen van 0 vind je door f(x) = 0 op te lossen:</p>
+          <p>x³ − 2x = 0 ⇔ x(x² − 2) = 0 ⇔ x = 0 of x = √2 of x = −√2</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 1</span> Gegeven is <strong>f(x) = x² − 3x</strong>. Bereken f(2) en f(−1). Los daarna f(x) = 0 op.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>f(2) = 2² − 3 · 2 = 4 − 6 = <strong>−2</strong></p>
+              <p>f(−1) = (−1)² − 3 · (−1) = 1 + 3 = <strong>4</strong></p>
+              <p>f(x) = 0 ⇔ x² − 3x = 0 ⇔ x(x − 3) = 0 ⇔ <strong>x = 0 of x = 3</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 2</span> Welke van deze verbanden zijn functies van x? &nbsp; a) y = x² &nbsp; b) x² + y² = 9 &nbsp; c) y² = x &nbsp; d) y = √x</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p><strong>a)</strong> Ja: bij elke x hoort precies één y = x².</p>
+              <p><strong>b)</strong> Nee: dit is een cirkel; een verticale lijn snijdt de cirkel in twee punten.</p>
+              <p><strong>c)</strong> Nee: voor x &gt; 0 zijn er twee waarden (y = √x en y = −√x).</p>
+              <p><strong>d)</strong> Ja: de (positieve) vierkantswortel is eenduidig, met domein x ≥ 0.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="topic" id="s12">
+        <div class="topic-head">
+          <h3>1.2 Kenmerken van functies</h3>
+          <label class="done"><input type="checkbox" data-key="1.2"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg: domein en bereik</h4>
+          <ul>
+            <li>Het <strong>domein</strong> van f is de verzameling van alle x-waarden waarvoor f(x) bestaat (die een beeld hebben).</li>
+            <li>Het <strong>bereik</strong> van f is de verzameling van alle y-waarden (beelden) die de functie aanneemt.</li>
+            <li>Een <strong>nulwaarde</strong> is een x-waarde waarvoor f(x) = 0. Grafisch: het snijpunt (of de snijpunten) met de x-as.</li>
+            <li>Het <strong>y-snijpunt</strong> vind je door x = 0 in te vullen: f(0).</li>
+          </ul>
+        </div>
+
+        <div class="formula">
+          D<sub>f</sub> = alle x &nbsp;·&nbsp; B<sub>f</sub> = alle f(x)
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: domein bepalen uit een voorschrift</h4>
+          <ol>
+            <li><strong>Breuk?</strong> Zet de noemer verschillend van 0.</li>
+            <li><strong>Even wortel?</strong> Zet het getal onder de wortel ≥ 0.</li>
+            <li><strong>Logaritme?</strong> Zet het argument &gt; 0.</li>
+            <li>Combineer de voorwaarden: bij <em>en</em> neem je de doorsnede, bij <em>of</em> de unie.</li>
+            <li>Noteer het resultaat met <strong>intervalnotatie</strong>, bijvoorbeeld [3, +∞[ of ℝ ∖ {−2}.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld</h4>
+          <p>Voor <strong>f(x) = (2x + 1)/(x − 1)</strong>:</p>
+          <p><strong>Domein:</strong> x − 1 ≠ 0, dus D<sub>f</sub> = ℝ ∖ {1} = ]−∞, 1[ ∪ ]1, +∞[.</p>
+          <p><strong>Nulwaarde:</strong> 2x + 1 = 0 ⇔ x = −1/2.</p>
+          <p><strong>y-snijpunt:</strong> f(0) = (0 + 1)/(0 − 1) = −1, dus het punt (0, −1).</p>
+        </div>
+
+        <h4>Tekentabel</h4>
+        <p>Met een <strong>tekentabel</strong> zie je in één oogopslag waar f(x) positief, nul of negatief is. De nulwaarden verdelen de getallenas in intervallen; per interval bepaal je het teken met een testwaarde.</p>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = (x − 1)(x + 3)</h4>
+          <p>Nulwaarden: x = 1 en x = −3. Testwaarden: x = −4, x = 0 en x = 2.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>x</th><th class="center">−∞ &nbsp; −3</th><th class="center">−3</th><th class="center">−3 &nbsp; 1</th><th class="center">1</th><th class="center">1 &nbsp; +∞</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>f(x)</td><td class="center">+</td><td class="center">0</td><td class="center">−</td><td class="center">0</td><td class="center">+</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Dus f(x) &gt; 0 voor x ∈ ]−∞, −3[ ∪ ]1, +∞[ en f(x) &lt; 0 voor x ∈ ]−3, 1[.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 3</span> Bepaal het domein en de nulwaarde(n) van <strong>f(x) = √(x − 3)</strong> en van <strong>g(x) = 1/(x² − 4)</strong>.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p><strong>f:</strong> x − 3 ≥ 0 ⇔ x ≥ 3, dus D<sub>f</sub> = [3, +∞[. Nulwaarde: x − 3 = 0 ⇔ <strong>x = 3</strong>.</p>
+              <p><strong>g:</strong> x² − 4 ≠ 0 ⇔ x ≠ 2 en x ≠ −2, dus D<sub>g</sub> = ℝ ∖ {−2, 2}. Nulwaarden: een breuk is 0 als de teller 0 is, maar de teller is 1, dus <strong>geen nulwaarden</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 4</span> Maak de tekentabel van <strong>f(x) = 2x − 6</strong> en los op: f(x) &gt; 0.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Nulwaarde: 2x − 6 = 0 ⇔ x = 3.</p>
+              <p>Voor x &lt; 3 is f(x) negatief (testwaarde x = 0: f(0) = −6); voor x &gt; 3 is f(x) positief (testwaarde x = 4: f(4) = 2).</p>
+              <p>Dus f(x) &gt; 0 ⇔ <strong>x ∈ ]3, +∞[</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <h4>Extrema en verloop</h4>
+        <div class="grid2">
+          <div class="card">
+            <h4>Maximum</h4>
+            <p>Een <strong>maximum</strong> is een punt waar de grafiek overgaat van stijgen naar dalen. De bijhorende y-waarde is de <strong>maximale functiewaarde</strong>.</p>
+          </div>
+          <div class="card">
+            <h4>Minimum</h4>
+            <p>Een <strong>minimum</strong> is een punt waar de grafiek overgaat van dalen naar stijgen. De bijhorende y-waarde is de <strong>minimale functiewaarde</strong>.</p>
+          </div>
+        </div>
+        <p>We spreken van een <strong>relatief extremum</strong> als het alleen in de buurt het hoogste/laagste is, en van een <strong>absoluut extremum</strong> als het over het volledige domein de hoogste/laagste waarde is.</p>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: verloopsschema maken</h4>
+          <ol>
+            <li>Bepaal het <strong>domein</strong> en de <strong>nulwaarden</strong>.</li>
+            <li>Zoek de <strong>x-waarden van de extrema</strong> (toppen).</li>
+            <li>Zet alle bijzondere x-waarden in volgorde op een getallenas.</li>
+            <li>Noteer per interval of de functie <strong>stijgt (↗)</strong> of <strong>daalt (↘)</strong>, en noteer de functiewaarde in elke top.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = −3x⁴ + 4x³ + 36x²</h4>
+          <p>De afgeleide is f′(x) = −12x³ + 12x² + 72x = −12x(x² − x − 6) = −12x(x − 3)(x + 2).</p>
+          <p>De toppen liggen dus bij x = −2, x = 0 en x = 3. Met de functiewaarden:</p>
+          <p>f(−2) = 64 &nbsp;·&nbsp; f(0) = 0 &nbsp;·&nbsp; f(3) = 189</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>x</th><th class="center">−∞</th><th class="center">−2</th><th class="center">0</th><th class="center">3</th><th class="center">+∞</th></tr></thead>
+              <tbody><tr><td>f(x)</td><td class="center">↘</td><td class="center">min. 64</td><td class="center">max. 0</td><td class="center">max. 189</td><td class="center">↘</td></tr></tbody>
+            </table>
+          </div>
+          <p>Het absolute maximum is 189 (bij x = 3); er is geen absoluut minimum (de grafiek daalt naar −∞).</p>
+        </div>
+
+        <h4>Symmetrie</h4>
+        <div class="callout onthoud">
+          <h4>Onthoud</h4>
+          <ul>
+            <li><strong>Even functie:</strong> f(−x) = f(x) voor alle x in het domein. De grafiek is <strong>symmetrisch ten opzichte van de y-as</strong>. Voorbeeld: f(x) = x².</li>
+            <li><strong>Oneven functie:</strong> f(−x) = −f(x) voor alle x in het domein. De grafiek is <strong>symmetrisch ten opzichte van de oorsprong</strong>. Voorbeeld: f(x) = x³.</li>
+            <li>Het domein moet <strong>symmetrisch rond 0</strong> zijn, anders is geen van beide mogelijk.</li>
+          </ul>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld</h4>
+          <p>f(x) = x⁴ − 3x² is even: f(−x) = (−x)⁴ − 3(−x)² = x⁴ − 3x² = f(x).</p>
+          <p>g(x) = x³ + x is oneven: g(−x) = −x³ − x = −(x³ + x) = −g(x).</p>
+          <p>h(x) = x² + x is geen van beide: h(−x) = x² − x, en dat is niet h(x) en ook niet −h(x).</p>
+        </div>
+
+        <h4>Asymptoten</h4>
+        <p>Een <strong>asymptoot</strong> is een rechte waaraan de grafiek steeds dichter komt, zonder ze (in de verte) te snijden.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Soort</th><th>Vergelijking</th><th>Wanneer?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Verticale asymptoot</strong></td><td>x = a</td><td>Als f(x) naar ±∞ gaat wanneer x naar a nadert (meestal waar de noemer 0 wordt).</td></tr>
+              <tr><td><strong>Horizontale asymptoot</strong></td><td>y = b</td><td>Als f(x) naar b nadert wanneer x → ±∞.</td></tr>
+              <tr><td><strong>Scheve asymptoot</strong></td><td>y = ax + b</td><td>Als het verschil f(x) − (ax + b) naar 0 gaat wanneer x → ±∞.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld</h4>
+          <p><strong>f(x) = 2 + 1/(x − 1)</strong>: verticale asymptoot x = 1 (noemer 0) en horizontale asymptoot y = 2 (als x → ±∞ gaat de breuk naar 0).</p>
+          <p><strong>g(x) = (x² + 1)/x = x + 1/x</strong>: verticale asymptoot x = 0 en scheve asymptoot y = x (want 1/x → 0).</p>
+        </div>
+
+        <h4>Periodiciteit</h4>
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Een functie is <strong>periodiek</strong> als er een getal p &gt; 0 bestaat zodat <strong>f(x + p) = f(x)</strong> voor alle x in het domein. De kleinste zulke p noemen we de <strong>periode</strong>. De grafiek herhaalt zichzelf dan om de p eenheden.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 5</span> Onderzoek of <strong>f(x) = x³ − 4x</strong> even, oneven of geen van beide is.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>f(−x) = (−x)³ − 4(−x) = −x³ + 4x = −(x³ − 4x) = <strong>−f(x)</strong>.</p>
+              <p>De functie is dus <strong>oneven</strong>; de grafiek is symmetrisch ten opzichte van de oorsprong.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 6</span> Geef van <strong>f(x) = 1/(x + 2) − 3</strong> het domein, de vergelijkingen van de asymptoten en de nulwaarde.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Domein: x + 2 ≠ 0, dus D<sub>f</sub> = ℝ ∖ {−2}.</p>
+              <p>Verticale asymptoot: <strong>x = −2</strong>. Horizontale asymptoot: <strong>y = −3</strong>.</p>
+              <p>Nulwaarde: 1/(x + 2) − 3 = 0 ⇔ 1/(x + 2) = 3 ⇔ x + 2 = 1/3 ⇔ <strong>x = −5/3</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="topic" id="s13">
+        <div class="topic-head">
+          <h3>1.3 Vergelijkingen en ongelijkheden grafisch oplossen</h3>
+          <label class="done"><input type="checkbox" data-key="1.3"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <ul>
+            <li><strong>f(x) = g(x):</strong> de oplossingen zijn de <strong>x-coördinaten van de snijpunten</strong> van de grafieken van f en g.</li>
+            <li><strong>f(x) = k:</strong> teken de horizontale rechte y = k en lees de snijpunten met de grafiek van f af.</li>
+            <li><strong>f(x) &lt; g(x):</strong> de oplossingen zijn de x-waarden waarvoor de grafiek van f <strong>onder</strong> de grafiek van g ligt.</li>
+            <li><strong>f(x) &gt; g(x):</strong> de grafiek van f ligt <strong>boven</strong> de grafiek van g.</li>
+            <li>Bij ≤ of ≥ horen de snijpunten erbij; bij &lt; of &gt; niet.</li>
+          </ul>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: grafisch oplossen</h4>
+          <ol>
+            <li>Teken beide grafieken (of laat ze tekenen) in hetzelfde assenstelsel.</li>
+            <li>Bepaal de <strong>snijpunten</strong>: los f(x) = g(x) op of lees de coördinaten af.</li>
+            <li>Kijk in welke intervallen de ene grafiek boven/onder de andere ligt.</li>
+            <li>Noteer de oplossingsverzameling met de juiste <strong>open of gesloten</strong> grenzen.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = x² en g(x) = x + 2</h4>
+          <p>Snijpunten: x² = x + 2 ⇔ x² − x − 2 = 0 ⇔ (x − 2)(x + 1) = 0 ⇔ x = −1 of x = 2.</p>
+          <p>De snijpunten zijn (−1, 1) en (2, 4). Tussen x = −1 en x = 2 ligt de parabool <strong>onder</strong> de rechte.</p>
+          <p>Dus: x² &lt; x + 2 ⇔ <strong>x ∈ ]−1, 2[</strong> en x² ≥ x + 2 ⇔ <strong>x ∈ ]−∞, −1] ∪ [2, +∞[</strong>.</p>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op</h4>
+          <p>Bij een <strong>product</strong> f(x) · g(x) = 0 is de oplossing: f(x) = 0 <em>of</em> g(x) = 0. Bij een <strong>quotiënt</strong> f(x)/g(x) = 0 mag je alleen de nulwaarden van de teller nemen, op voorwaarde dat ze tot het domein behoren (noemer ≠ 0).</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 7</span> Los grafisch op: <strong>x² − 2x = 3</strong>. Bepaal daarna voor welke x geldt dat x² − 2x &lt; 3.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>x² − 2x − 3 = 0 ⇔ (x − 3)(x + 1) = 0 ⇔ <strong>x = −1 of x = 3</strong>.</p>
+              <p>De parabool y = x² − 2x ligt tussen beide snijpunten onder de rechte y = 3.</p>
+              <p>Dus x² − 2x &lt; 3 ⇔ <strong>x ∈ ]−1, 3[</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 8</span> Gegeven: f(x) = √x en g(x) = x. Voor welke x is f(x) &gt; g(x)?</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Snijpunten: √x = x. Kwadrateren geeft x = x² ⇔ x(x − 1) = 0 ⇔ x = 0 of x = 1 (beide geldig).</p>
+              <p>Tussen 0 en 1 ligt de wortelgrafiek boven de rechte y = x (testwaarde x = 1/4: √(1/4) = 1/2 &gt; 1/4).</p>
+              <p>Dus √x &gt; x ⇔ <strong>x ∈ ]0, 1[</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="topic" id="s14">
+        <div class="topic-head">
+          <h3>1.4 Transformaties van grafieken</h3>
+          <label class="done"><input type="checkbox" data-key="1.4"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Vanuit de grafiek van een <strong>basis functie</strong> f kan je andere grafieken maken door te schuiven, uit te rekken of te spiegelen. De vorm van de grafiek verandert daarbij niet, alleen de plaats of de grootte.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nieuwe functie</th><th>Transformatie</th><th>Effect op de grafiek</th></tr></thead>
+            <tbody>
+              <tr><td>y = f(x) + k</td><td>verticale verschuiving</td><td>k &gt; 0: k eenheden <strong>naar boven</strong>; k &lt; 0: naar beneden</td></tr>
+              <tr><td>y = f(x − h)</td><td>horizontale verschuiving</td><td>h &gt; 0: h eenheden <strong>naar rechts</strong>; h &lt; 0: naar links</td></tr>
+              <tr><td>y = a · f(x)</td><td>verticale uitrekking / spiegeling</td><td>|a| &gt; 1: verticaal uitrekken; 0 &lt; |a| &lt; 1: inkrimpen; a &lt; 0: spiegelen t.o.v. de x-as</td></tr>
+              <tr><td>y = f(b · x)</td><td>horizontale uitrekking / spiegeling</td><td>|b| &gt; 1: horizontaal inkrimpen; 0 &lt; |b| &lt; 1: uitrekken; b &lt; 0: spiegelen t.o.v. de y-as</td></tr>
+              <tr><td>y = −f(x)</td><td>spiegeling</td><td>spiegeling ten opzichte van de <strong>x-as</strong></td></tr>
+              <tr><td>y = f(−x)</td><td>spiegeling</td><td>spiegeling ten opzichte van de <strong>y-as</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula">
+          y = a · f(b · (x − h)) + k
+          <small>Volgorde: eerst horizontaal (b en h), daarna verticaal (a en k).</small>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: van y = x² naar y = −2(x − 1)² + 3</h4>
+          <p>1. <strong>(x − 1)</strong>: de parabool schuift 1 eenheid naar rechts; de top wordt (1, 0).</p>
+          <p>2. <strong>−2 ·</strong>: verticaal uitrekken met factor 2 en spiegelen ten opzichte van de x-as; de parabool opent naar beneden.</p>
+          <p>3. <strong>+ 3</strong>: 3 eenheden naar boven; de top wordt <strong>(1, 3)</strong>.</p>
+          <p>Het is nog steeds een bergparabool met dezelfde vorm als y = −2x².</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: van y = √x naar y = √(x + 2) − 1</h4>
+          <p>Eerst 2 eenheden naar links (x + 2), daarna 1 eenheid naar beneden. Het startpunt (0, 0) wordt <strong>(−2, −1)</strong>; het domein wordt [−2, +∞[ en het bereik [−1, +∞[.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 9</span> Beschrijf de transformaties die van y = x² de grafiek van <strong>g(x) = (x + 3)² − 4</strong> maken. Geef ook de top.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>3 eenheden naar links (x + 3) en 4 eenheden naar beneden (− 4).</p>
+              <p>De top van y = x² is (0, 0), dus de top van g is <strong>(−3, −4)</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 10</span> De grafiek van f gaat door het punt (2, 5). Door welk punt gaat de grafiek van y = f(x − 3) + 1?</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Het punt (2, 5) schuift 3 eenheden naar rechts en 1 eenheid naar boven.</p>
+              <p>Het nieuwe punt is <strong>(5, 6)</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <section class="chapter" id="h4">
+      <span class="chapter-label">Hoofdstuk 4</span>
+      <h2>n-demachtswortels en irrationale functies</h2>
+      <p class="chapter-intro">Je leert wat een n-demachtswortel is, hoe je machten met rationale exponenten berekent en hoe de grafieken van n-demachtswortelfuncties en irrationale functies eruitzien.</p>
+
+      <section class="topic" id="s41">
+        <div class="topic-head">
+          <h3>4.1 Machten met rationale exponenten en n-demachtswortels</h3>
+          <label class="done"><input type="checkbox" data-key="4.1"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>De <strong>n-demachtswortel</strong> van a is het getal waarvan de n-de macht gelijk is aan a:</p>
+          <div class="formula">ⁿ√a = b &nbsp;⇔&nbsp; bⁿ = a</div>
+          <ul>
+            <li>Is n <strong>oneven</strong>, dan bestaat de wortel voor <strong>elk</strong> reëel getal a. Voorbeeld: ∛(−8) = −2, want (−2)³ = −8.</li>
+            <li>Is n <strong>even</strong>, dan moet a ≥ 0 zijn en is de wortel zelf ook ≥ 0. Voorbeeld: ⁴√16 = 2 (niet −2).</li>
+            <li>⁵√10 is dus het positieve getal waarvan de vijfde macht 10 is.</li>
+          </ul>
+        </div>
+
+        <div class="callout onthoud">
+          <h4>Onthoud: machten met rationale exponenten</h4>
+          <div class="formula">a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>) = (ⁿ√a)<sup>m</sup></div>
+          <p>Hierbij is m een geheel getal, n een positief geheel getal en (voor even n) a ≥ 0. Een <strong>negatieve exponent</strong> betekent: neem het omgekeerde.</p>
+          <div class="formula">a<sup>−m/n</sup> = 1 / a<sup>m/n</sup></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h4>Rekenregels voor wortels</h4>
+            <ul>
+              <li>ⁿ√(a · b) = ⁿ√a · ⁿ√b</li>
+              <li>ⁿ√(a / b) = ⁿ√a / ⁿ√b &nbsp;(b ≠ 0)</li>
+              <li>(ⁿ√a)ⁿ = a</li>
+              <li>ⁿ√(aⁿ) = a als n oneven is; |a| als n even is</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Rekenregels voor machten</h4>
+            <ul>
+              <li>a<sup>p</sup> · a<sup>q</sup> = a<sup>p+q</sup></li>
+              <li>a<sup>p</sup> / a<sup>q</sup> = a<sup>p−q</sup></li>
+              <li>(a<sup>p</sup>)<sup>q</sup> = a<sup>p·q</sup></li>
+              <li>(a · b)<sup>p</sup> = a<sup>p</sup> · b<sup>p</sup></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeelden: rekenen met rationale exponenten</h4>
+          <p>16<sup>3/4</sup> = (⁴√16)³ = 2³ = <strong>8</strong></p>
+          <p>27<sup>−2/3</sup> = 1 / 27<sup>2/3</sup> = 1 / (∛27)² = 1 / 3² = <strong>1/9</strong></p>
+          <p>(⁵√10)⁵ = <strong>10</strong> &nbsp;en&nbsp; ⁵√(81⁵) = <strong>81</strong></p>
+          <p>⁴√160000 = ⁴√(16 · 10000) = ⁴√16 · ⁴√10000 = 2 · 10 = <strong>20</strong></p>
+          <p>∛(1/125) = ∛1 / ∛125 = <strong>1/5</strong></p>
+          <p>⁶√(192/3) = ⁶√64 = <strong>2</strong></p>
+          <p>⁵√(27 · 9) = ⁵√243 = <strong>3</strong>, want 3⁵ = 243.</p>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: vergelijkingen met rationale exponenten oplossen</h4>
+          <ol>
+            <li>Schrijf de vergelijking in de vorm <strong>x<sup>m/n</sup> = c</strong>.</li>
+            <li>Verhef beide leden tot de macht <strong>n/m</strong> (het omgekeerde van m/n).</li>
+            <li>Reken uit: x = c<sup>n/m</sup>.</li>
+            <li>Controleer of de oplossing binnen het <strong>domein</strong> ligt (bij even n moet x ≥ 0 zijn).</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: x<sup>7/9</sup> = 18</h4>
+          <p>Verhef beide leden tot de macht 9/7:</p>
+          <p>x = 18<sup>9/7</sup> ≈ <strong>41,1</strong></p>
+          <p>Voorbeeld: x<sup>2/3</sup> = 4 ⇒ x = 4<sup>3/2</sup> = (√4)³ = 2³ = <strong>8</strong>.</p>
+          <p>Voorbeeld: x<sup>3/2</sup> = 27 ⇒ x = 27<sup>2/3</sup> = (∛27)² = 3² = <strong>9</strong>.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 11</span> Bereken zonder rekenmachine: &nbsp; a) 25<sup>3/2</sup> &nbsp; b) 8<sup>−2/3</sup> &nbsp; c) ⁴√(81/16) &nbsp; d) ⁵√(−32)</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>a) 25<sup>3/2</sup> = (√25)³ = 5³ = <strong>125</strong></p>
+              <p>b) 8<sup>−2/3</sup> = 1 / 8<sup>2/3</sup> = 1 / (∛8)² = 1 / 2² = <strong>1/4</strong></p>
+              <p>c) ⁴√(81/16) = ⁴√81 / ⁴√16 = 3 / 2 = <strong>1,5</strong></p>
+              <p>d) ⁵√(−32) = <strong>−2</strong>, want (−2)⁵ = −32 (oneven wortel).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 12</span> Los op: &nbsp; a) x<sup>3/4</sup> = 8 &nbsp; b) x<sup>2/5</sup> = 9</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>a) x = 8<sup>4/3</sup> = (∛8)⁴ = 2⁴ = <strong>16</strong></p>
+              <p>b) x = 9<sup>5/2</sup> = (√9)⁵ = 3⁵ = <strong>243</strong> &nbsp;(x ≥ 0, dus geldig)</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s42">
+        <div class="topic-head">
+          <h3>4.2 n-demachtswortelfuncties en irrationale functies</h3>
+          <label class="done"><input type="checkbox" data-key="4.2"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>De <strong>n-demachtswortelfunctie</strong> is f(x) = ⁿ√x = x<sup>1/n</sup>. Het domein en het bereik hangen af van de <strong>pariteit</strong> van n.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>n</th><th>Domein</th><th>Bereik</th><th>Nulwaarde</th><th>Verloop</th></tr></thead>
+              <tbody>
+                <tr><td><strong>even</strong> (2, 4, 6, …)</td><td>[0, +∞[</td><td>[0, +∞[</td><td>x = 0</td><td>stijgend op [0, +∞[</td></tr>
+                <tr><td><strong>oneven</strong> (3, 5, 7, …)</td><td>ℝ</td><td>ℝ</td><td>x = 0</td><td>stijgend op ℝ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Beide grafieken gaan door (1, 1). Voor oneven n gaat de grafiek ook door (−1, −1) en is ze <strong>oneven</strong> (symmetrisch ten opzichte van de oorsprong). Voor even n bestaat er geen linkertak.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h4>y = √x (n = 2)</h4>
+            <p>D = [0, +∞[, B = [0, +∞[. De grafiek begint in (0, 0), stijgt en vlakt af. Voor x tussen 0 en 1 stijgt ze sneller dan x; voor x &gt; 1 trager.</p>
+          </div>
+          <div class="card">
+            <h4>y = ∛x (n = 3)</h4>
+            <p>D = ℝ, B = ℝ. De grafiek gaat door (−1, −1), (0, 0) en (1, 1), stijgt overal en is symmetrisch ten opzichte van de oorsprong.</p>
+          </div>
+        </div>
+
+        <h4>Irrationale functies</h4>
+        <p>Een <strong>irrationale functie</strong> is een functie waarin de variabele onder een wortel staat, bijvoorbeeld f(x) = √(x − 3) of g(x) = ∛(x + 1).</p>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: irrationale functie onderzoeken</h4>
+          <ol>
+            <li><strong>Domein:</strong> bij een even wortel moet het getal onder de wortel ≥ 0; bij oneven wortel is het domein ℝ.</li>
+            <li><strong>Nulwaarden:</strong> los op: het getal onder de wortel = 0.</li>
+            <li><strong>Startpunt:</strong> het punt waar de wortel 0 wordt, is het begin (of een knikpunt) van de grafiek.</li>
+            <li><strong>Verloop:</strong> de wortelfunctie is stijgend; de grafiek volgt de vorm van de functie onder de wortel.</li>
+            <li><strong>Bereik:</strong> leid je af uit het domein en het verloop.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = √(x − 3)</h4>
+          <p>Domein: x − 3 ≥ 0 ⇔ x ≥ 3, dus D<sub>f</sub> = [3, +∞[.</p>
+          <p>Nulwaarde: x − 3 = 0 ⇔ x = 3. De grafiek begint in het punt (3, 0).</p>
+          <p>De functie is stijgend en het bereik is B<sub>f</sub> = [0, +∞[.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: g(x) = √(x² − 4)</h4>
+          <p>Domein: x² − 4 ≥ 0 ⇔ (x − 2)(x + 2) ≥ 0 ⇔ x ≤ −2 of x ≥ 2.</p>
+          <p>Dus D<sub>g</sub> = ]−∞, −2] ∪ [2, +∞[. Nulwaarden: x = −2 en x = 2. De grafiek bestaat uit twee takken.</p>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op: wortelvergelijkingen oplossen</h4>
+          <ol>
+            <li>Zet de wortel alleen aan één kant.</li>
+            <li>Verhef beide leden tot de n-de macht.</li>
+            <li>Los de resulterende vergelijking op.</li>
+            <li><strong>Controleer altijd</strong> de oplossingen in de oorspronkelijke vergelijking: kwadrateren kan <em>valse oplossingen</em> invoeren.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: √(2x + 3) = x</h4>
+          <p>Kwadrateer: 2x + 3 = x² ⇔ x² − 2x − 3 = 0 ⇔ (x − 3)(x + 1) = 0 ⇔ x = 3 of x = −1.</p>
+          <p>Controle: x = 3 geeft √9 = 3, klopt. x = −1 geeft √1 = 1, maar het rechterlid is −1; dat klopt niet.</p>
+          <p>Dus de enige oplossing is <strong>x = 3</strong>.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 13</span> Bepaal domein, bereik en nulwaarde van <strong>f(x) = √(2x − 6)</strong> en van <strong>g(x) = ∛(x − 4)</strong>.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p><strong>f:</strong> 2x − 6 ≥ 0 ⇔ x ≥ 3, dus D<sub>f</sub> = [3, +∞[ en B<sub>f</sub> = [0, +∞[. Nulwaarde: 2x − 6 = 0 ⇔ <strong>x = 3</strong>.</p>
+              <p><strong>g:</strong> oneven wortel, dus D<sub>g</sub> = ℝ en B<sub>g</sub> = ℝ. Nulwaarde: x − 4 = 0 ⇔ <strong>x = 4</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 14</span> Los op: <strong>√(x + 5) = x − 1</strong>.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Kwadrateer: x + 5 = (x − 1)² = x² − 2x + 1.</p>
+              <p>x² − 3x − 4 = 0 ⇔ (x − 4)(x + 1) = 0 ⇔ x = 4 of x = −1.</p>
+              <p>Controle: x = 4 geeft √9 = 3 en 4 − 1 = 3, klopt. x = −1 geeft √4 = 2, maar −1 − 1 = −2, klopt niet.</p>
+              <p>Dus <strong>x = 4</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </section>
+
+    <section class="chapter" id="h5">
+      <span class="chapter-label">Hoofdstuk 5</span>
+      <h2>Exponentiële en logaritmische functies</h2>
+      <p class="chapter-intro">Je leert groeimodellen herkennen, werken met exponentiële functies en logaritmen, logaritmische functies onderzoeken, exponentiële vergelijkingen oplossen en een trendlijn opstellen.</p>
+
+      <section class="topic" id="s51">
+        <div class="topic-head">
+          <h3>5.1 Lineaire en exponentiële groeimodellen</h3>
+          <label class="done"><input type="checkbox" data-key="5.1"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Bij <strong>lineaire groei</strong> komt er per stap een <strong>vast verschil</strong> bij (of gaat er een vast verschil af). De grafiek is een rechte.</p>
+          <p>Bij <strong>exponentiële groei</strong> wordt elke waarde met een <strong>vaste factor</strong> vermenigvuldigd. De grafiek is een kromme die steeds sneller stijgt (of daalt).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Voorschrift</th><th>Kenmerk in een tabel</th><th>Grafiek</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lineair</strong></td><td>y = a · x + b</td><td>het <strong>verschil</strong> tussen opeenvolgende y-waarden is constant</td><td>rechte</td></tr>
+              <tr><td><strong>Exponentieel</strong></td><td>y = b · a<sup>x</sup></td><td>het <strong>quotiënt</strong> van opeenvolgende y-waarden is constant</td><td>kromme</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout onthoud">
+          <h4>Onthoud: groeifactor en procenten</h4>
+          <p>Bij een toename met p% hoort de groeifactor:</p>
+          <div class="formula">a = 1 + p/100</div>
+          <p>Bij een afname met p% hoort:</p>
+          <div class="formula">a = 1 − p/100</div>
+          <p>Voorbeelden: +3% → a = 1,03 &nbsp;·&nbsp; −4% → a = 0,96 &nbsp;·&nbsp; verdubbelen → a = 2 &nbsp;·&nbsp; halveren → a = 0,5.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: lineair versus exponentieel</h4>
+          <p>Tabel A: 5, 8, 11, 14, … De verschillen zijn steeds 3, dus lineair: <strong>y = 3x + 5</strong>.</p>
+          <p>Tabel B: 5, 10, 20, 40, … De quotiënten zijn steeds 2, dus exponentieel: <strong>y = 5 · 2<sup>x</sup></strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: spaarrekening</h4>
+          <p>Je zet € 500 op een rekening met 2,5% interest per jaar. De groeifactor is 1,025.</p>
+          <p>Na x jaar staat er: <strong>y = 500 · 1,025<sup>x</sup></strong> euro.</p>
+          <p>Na 10 jaar: y = 500 · 1,025<sup>10</sup> ≈ <strong>€ 640,04</strong>.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 15</span> Welk model hoort bij de tabel? &nbsp; x: 0, 1, 2, 3 &nbsp; y: 2, 6, 18, 54. Geef het voorschrift.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>6/2 = 3, 18/6 = 3, 54/18 = 3: het quotiënt is constant, dus <strong>exponentieel</strong>.</p>
+              <p>De beginwaarde is b = 2 (bij x = 0) en de groeifactor is a = 3.</p>
+              <p>Voorschrift: <strong>y = 2 · 3<sup>x</sup></strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 16</span> Een populatie van 80 dieren neemt elk jaar met 12% af. Geef het exponentieel model en bereken de populatie na 3 jaar.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Afname met 12%: groeifactor a = 1 − 0,12 = 0,88. Beginwaarde b = 80.</p>
+              <p>Model: <strong>y = 80 · 0,88<sup>x</sup></strong>, met x in jaren.</p>
+              <p>Na 3 jaar: y = 80 · 0,88³ ≈ 80 · 0,6815 ≈ <strong>54,5</strong>, dus ongeveer 54 dieren.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s52">
+        <div class="topic-head">
+          <h3>5.2 Exponentiële functies</h3>
+          <label class="done"><input type="checkbox" data-key="5.2"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Een <strong>exponentiële functie</strong> heeft als voorschrift <strong>f(x) = a<sup>x</sup></strong>, met a &gt; 0 en a ≠ 1. De variabele staat dus in de <em>exponent</em>.</p>
+          <ul>
+            <li>Is <strong>a &gt; 1</strong>, dan is de functie <strong>stijgend</strong> (exponentiële groei).</li>
+            <li>Is <strong>0 &lt; a &lt; 1</strong>, dan is de functie <strong>dalend</strong> (exponentiële afname).</li>
+            <li>De grafiek gaat altijd door het punt <strong>(0, 1)</strong>, want a⁰ = 1.</li>
+            <li>De x-as is een <strong>horizontale asymptoot</strong>: y = 0.</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kenmerk</th><th>f(x) = a<sup>x</sup> met a &gt; 1</th><th>f(x) = a<sup>x</sup> met 0 &lt; a &lt; 1</th></tr></thead>
+            <tbody>
+              <tr><td>Domein</td><td>ℝ</td><td>ℝ</td></tr>
+              <tr><td>Bereik</td><td>]0, +∞[</td><td>]0, +∞[</td></tr>
+              <tr><td>Nulwaarde</td><td>geen</td><td>geen</td></tr>
+              <tr><td>Teken</td><td>steeds positief</td><td>steeds positief</td></tr>
+              <tr><td>Verloop</td><td>stijgend</td><td>dalend</td></tr>
+              <tr><td>Asymptoot</td><td>y = 0 (x-as)</td><td>y = 0 (x-as)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout onthoud">
+          <h4>Onthoud: transformaties</h4>
+          <p>Bij <strong>f(x) = b · a<sup>x</sup> + c</strong> blijft de vorm exponentieel, maar:</p>
+          <ul>
+            <li>de <strong>horizontale asymptoot</strong> wordt y = c;</li>
+            <li>het <strong>bereik</strong> wordt ]c, +∞[ als b &gt; 0, en ]−∞, c[ als b &lt; 0;</li>
+            <li>de grafiek gaat door (0, b + c).</li>
+          </ul>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = 3 · 2<sup>x−1</sup> − 1</h4>
+          <p>Domein: ℝ. Horizontale asymptoot: <strong>y = −1</strong>. Bereik: ]−1, +∞[.</p>
+          <p>Nulwaarde: 3 · 2<sup>x−1</sup> − 1 = 0 ⇔ 2<sup>x−1</sup> = 1/3 ⇔ x − 1 = <sup>2</sup>log(1/3) = −<sup>2</sup>log 3 ⇔ x = 1 − <sup>2</sup>log 3 ≈ <strong>−0,585</strong>.</p>
+          <p>De grafiek is stijgend (grondtal 2 &gt; 1) en gaat door (1, 2), want f(1) = 3 · 2⁰ − 1 = 2.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: voorschrift bepalen uit twee punten</h4>
+          <p>Een exponentiële functie gaat door (0, 2) en (3, 16). Dan is b = 2 en 16 = 2 · a³, dus a³ = 8 en a = 2.</p>
+          <p>Het voorschrift is <strong>y = 2 · 2<sup>x</sup> = 2<sup>x+1</sup></strong>.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 17</span> Onderzoek <strong>f(x) = 2<sup>x</sup> + 3</strong>: geef domein, bereik, asymptoot, verloop en nulwaarde.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Domein ℝ; bereik ]3, +∞[; horizontale asymptoot <strong>y = 3</strong>; stijgend.</p>
+              <p>Nulwaarde: 2<sup>x</sup> + 3 = 0 ⇔ 2<sup>x</sup> = −3, kan niet (2<sup>x</sup> is altijd positief). Dus <strong>geen nulwaarde</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 18</span> Bepaal het voorschrift van de exponentiële functie door (0, 5) en (2, 20).</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Uit (0, 5) volgt b = 5. Dan is 20 = 5 · a², dus a² = 4 en a = 2 (a &gt; 0).</p>
+              <p>Voorschrift: <strong>y = 5 · 2<sup>x</sup></strong>.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s53">
+        <div class="topic-head">
+          <h3>5.3 Logaritmen</h3>
+          <label class="done"><input type="checkbox" data-key="5.3"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg: definitie</h4>
+          <p>Een logaritme is de <strong>omgekeerde bewerking</strong> van een exponentiële functie. De logaritme met grondtal a van b is de exponent waartoe je a moet verheffen om b te bekomen:</p>
+          <div class="formula">a<sup>x</sup> = b &nbsp;⇔&nbsp; x = <sup>a</sup>log b</div>
+          <p>Voorwaarden: <strong>a &gt; 0, a ≠ 1 en b &gt; 0</strong>.</p>
+          <ul>
+            <li><strong>log</strong> zonder grondtal betekent <sup>10</sup>log (Briggse logaritme).</li>
+            <li><strong>ln</strong> betekent <sup>e</sup>log (natuurlijke logaritme), met e ≈ 2,718.</li>
+          </ul>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h4>Basiseigenschappen</h4>
+            <ul>
+              <li><sup>a</sup>log a = 1</li>
+              <li><sup>a</sup>log 1 = 0</li>
+              <li><sup>a</sup>log a<sup>x</sup> = x</li>
+              <li>a<sup><sup>a</sup>log x</sup> = x &nbsp;(x &gt; 0)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>Rekenregels</h4>
+            <ul>
+              <li><sup>a</sup>log (x · y) = <sup>a</sup>log x + <sup>a</sup>log y</li>
+              <li><sup>a</sup>log (x / y) = <sup>a</sup>log x − <sup>a</sup>log y</li>
+              <li><sup>a</sup>log (x<sup>r</sup>) = r · <sup>a</sup>log x</li>
+              <li><sup>a</sup>log b = log b / log a &nbsp;(grondtalverandering)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op</h4>
+          <p><sup>a</sup>log (x + y) is <strong>niet</strong> gelijk aan <sup>a</sup>log x + <sup>a</sup>log y. De somregel geldt alleen voor een <strong>product</strong>, niet voor een som.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeelden</h4>
+          <p><sup>2</sup>log 8 = 3, want 2³ = 8.</p>
+          <p><sup>3</sup>log (1/9) = −2, want 3<sup>−2</sup> = 1/9.</p>
+          <p><sup>5</sup>log 1 = 0 en log 1000 = 3.</p>
+          <p>ln e = 1 en ln 1 = 0.</p>
+          <p><sup>2</sup>log (8 · 16) = <sup>2</sup>log 8 + <sup>2</sup>log 16 = 3 + 4 = <strong>7</strong>.</p>
+          <p><sup>3</sup>log 81 = <sup>3</sup>log (3⁴) = <strong>4</strong>.</p>
+          <p>Met grondtalverandering: <sup>3</sup>log 7 = log 7 / log 3 ≈ 0,8451 / 0,4771 ≈ <strong>1,771</strong>.</p>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: een exponentiële vergelijking oplossen met logaritmen</h4>
+          <ol>
+            <li>Schrijf de vergelijking in de vorm <strong>a<sup>x</sup> = b</strong>.</li>
+            <li>Neem van beide leden de logaritme (zelfde grondtal, of gebruik log/ln).</li>
+            <li>Gebruik de regel <sup>a</sup>log (a<sup>x</sup>) = x, ofwel x = log b / log a.</li>
+            <li>Reken uit en rond gepast af.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: 5<sup>x</sup> = 7</h4>
+          <p>x = <sup>5</sup>log 7 = log 7 / log 5 ≈ 0,8451 / 0,6990 ≈ <strong>1,209</strong>.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 19</span> Bereken: &nbsp; a) <sup>4</sup>log 64 &nbsp; b) log 0,001 &nbsp; c) <sup>2</sup>log (1/8) &nbsp; d) <sup>5</sup>log 125 + <sup>5</sup>log (1/25)</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>a) 4³ = 64, dus <strong>3</strong>.</p>
+              <p>b) 10<sup>−3</sup> = 0,001, dus <strong>−3</strong>.</p>
+              <p>c) 2<sup>−3</sup> = 1/8, dus <strong>−3</strong>.</p>
+              <p>d) <sup>5</sup>log 125 = 3 en <sup>5</sup>log (1/25) = −2, dus samen <strong>1</strong>. (Of: <sup>5</sup>log(125/25) = <sup>5</sup>log 5 = 1.)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 20</span> Los op met logaritmen: <strong>3<sup>x</sup> = 11</strong>. Rond af op drie decimalen.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>x = <sup>3</sup>log 11 = log 11 / log 3 ≈ 1,0414 / 0,4771 ≈ <strong>2,183</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s54">
+        <div class="topic-head">
+          <h3>5.4 Logaritmische functies</h3>
+          <label class="done"><input type="checkbox" data-key="5.4"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>De <strong>logaritmische functie</strong> met grondtal a is <strong>f(x) = <sup>a</sup>log x</strong>, met a &gt; 0 en a ≠ 1. Ze is de <strong>omgekeerde functie</strong> van de exponentiële functie y = a<sup>x</sup>.</p>
+          <p>Daardoor is de grafiek van y = <sup>a</sup>log x het <strong>spiegelbeeld</strong> van de grafiek van y = a<sup>x</sup> ten opzichte van de rechte <strong>y = x</strong>.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kenmerk</th><th>f(x) = <sup>a</sup>log x met a &gt; 1</th><th>f(x) = <sup>a</sup>log x met 0 &lt; a &lt; 1</th></tr></thead>
+            <tbody>
+              <tr><td>Domein</td><td>]0, +∞[</td><td>]0, +∞[</td></tr>
+              <tr><td>Bereik</td><td>ℝ</td><td>ℝ</td></tr>
+              <tr><td>Nulwaarde</td><td>x = 1</td><td>x = 1</td></tr>
+              <tr><td>Verloop</td><td>stijgend</td><td>dalend</td></tr>
+              <tr><td>Verticale asymptoot</td><td>x = 0 (y-as)</td><td>x = 0 (y-as)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout onthoud">
+          <h4>Onthoud</h4>
+          <ul>
+            <li>De grafiek gaat altijd door <strong>(1, 0)</strong>, want <sup>a</sup>log 1 = 0.</li>
+            <li><strong><sup>a</sup>log x</strong> is alleen gedefinieerd voor x &gt; 0.</li>
+            <li>Bij <strong>f(x) = <sup>a</sup>log (x − h) + k</strong> is de verticale asymptoot <strong>x = h</strong> en het domein ]h, +∞[.</li>
+          </ul>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = <sup>2</sup>log (x − 1) + 2</h4>
+          <p>Domein: x − 1 &gt; 0 ⇔ x &gt; 1, dus D<sub>f</sub> = ]1, +∞[.</p>
+          <p>Verticale asymptoot: <strong>x = 1</strong>. De functie is stijgend en heeft bereik ℝ.</p>
+          <p>Nulwaarde: <sup>2</sup>log (x − 1) + 2 = 0 ⇔ <sup>2</sup>log (x − 1) = −2 ⇔ x − 1 = 2<sup>−2</sup> = 1/4 ⇔ <strong>x = 1,25</strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: f(x) = <sup>0,5</sup>log x</h4>
+          <p>Domein ]0, +∞[, bereik ℝ, nulwaarde x = 1, verticale asymptoot x = 0. Omdat 0 &lt; 0,5 &lt; 1 is de functie <strong>dalend</strong>: hoe groter x, hoe kleiner de logaritme.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 21</span> Onderzoek <strong>f(x) = <sup>3</sup>log (x + 2)</strong>: domein, asymptoot, nulwaarde en verloop.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Domein: x + 2 &gt; 0 ⇔ x &gt; −2, dus D<sub>f</sub> = ]−2, +∞[.</p>
+              <p>Verticale asymptoot: <strong>x = −2</strong>; bereik ℝ; stijgend (grondtal 3 &gt; 1).</p>
+              <p>Nulwaarde: <sup>3</sup>log (x + 2) = 0 ⇔ x + 2 = 1 ⇔ <strong>x = −1</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 22</span> Voor welke x is <strong><sup>2</sup>log (x − 3)</strong> gedefinieerd? Los daarna op: <sup>2</sup>log (x − 3) = 4.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Voorwaarde: x − 3 &gt; 0 ⇔ x &gt; 3, dus x ∈ ]3, +∞[.</p>
+              <p><sup>2</sup>log (x − 3) = 4 ⇔ x − 3 = 2⁴ = 16 ⇔ <strong>x = 19</strong> (ligt in het domein).</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s55">
+        <div class="topic-head">
+          <h3>5.5 Exponentiële vergelijkingen en ongelijkheden</h3>
+          <label class="done"><input type="checkbox" data-key="5.5"> geleerd</label>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: exponentiële vergelijkingen</h4>
+          <ol>
+            <li>Probeer beide leden als een macht met <strong>hetzelfde grondtal</strong> te schrijven.</li>
+            <li>Dan mogen de exponenten gelijkgesteld worden: a<sup>u</sup> = a<sup>v</sup> ⇔ u = v &nbsp;(a &gt; 0, a ≠ 1).</li>
+            <li>Kan dat niet, gebruik dan <strong>logaritmen</strong>: a<sup>x</sup> = b ⇔ x = log b / log a.</li>
+            <li>Bij een vergelijking met meerdere machten van dezelfde basis: stel <strong>t = a<sup>x</sup></strong> en los de kwadratische vergelijking in t op.</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: 2<sup>3x−1</sup> = 16</h4>
+          <p>Schrijf 16 = 2⁴. Dan: 2<sup>3x−1</sup> = 2⁴ ⇔ 3x − 1 = 4 ⇔ 3x = 5 ⇔ <strong>x = 5/3</strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: 5 · 2<sup>x−1</sup> = 80</h4>
+          <p>Deel door 5: 2<sup>x−1</sup> = 16 = 2⁴ ⇔ x − 1 = 4 ⇔ <strong>x = 5</strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: 3<sup>x</sup> = 20</h4>
+          <p>Hier passen geen gelijke grondtallen, dus gebruik logaritmen:</p>
+          <p>x = <sup>3</sup>log 20 = log 20 / log 3 ≈ 1,3010 / 0,4771 ≈ <strong>2,727</strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: 2<sup>2x</sup> − 5 · 2<sup>x</sup> + 4 = 0</h4>
+          <p>Stel t = 2<sup>x</sup> (t &gt; 0). Dan is t² − 5t + 4 = 0 ⇔ (t − 1)(t − 4) = 0 ⇔ t = 1 of t = 4.</p>
+          <p>t = 1 geeft 2<sup>x</sup> = 1 ⇔ x = 0. &nbsp;t = 4 geeft 2<sup>x</sup> = 4 ⇔ x = 2.</p>
+          <p>Oplossingen: <strong>x = 0 of x = 2</strong>.</p>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op: ongelijkheden en het grondtal</h4>
+          <ul>
+            <li>Bij een grondtal <strong>a &gt; 1</strong> blijft de richting van de ongelijkheid behouden: 2<sup>x</sup> &gt; 8 = 2³ ⇔ <strong>x &gt; 3</strong>.</li>
+            <li>Bij een grondtal <strong>0 &lt; a &lt; 1</strong> keert de richting om: (1/2)<sup>x</sup> &gt; 8 = (1/2)<sup>−3</sup> ⇔ <strong>x &lt; −3</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 23</span> Los op: &nbsp; a) 4<sup>x+1</sup> = 64 &nbsp; b) 7<sup>x</sup> = 0,2</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>a) 64 = 4³, dus 4<sup>x+1</sup> = 4³ ⇔ x + 1 = 3 ⇔ <strong>x = 2</strong>.</p>
+              <p>b) x = <sup>7</sup>log 0,2 = log 0,2 / log 7 ≈ (−0,6990) / 0,8451 ≈ <strong>−0,827</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 24</span> Los op: <strong>3<sup>2x</sup> − 4 · 3<sup>x</sup> + 3 = 0</strong>.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Stel t = 3<sup>x</sup> (t &gt; 0): t² − 4t + 3 = 0 ⇔ (t − 1)(t − 3) = 0 ⇔ t = 1 of t = 3.</p>
+              <p>t = 1 geeft 3<sup>x</sup> = 1 ⇔ x = 0. &nbsp;t = 3 geeft 3<sup>x</sup> = 3 ⇔ x = 1.</p>
+              <p>Oplossingen: <strong>x = 0 of x = 1</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 25</span> Los op: <strong>(1/3)<sup>x</sup> ≥ 9</strong>.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Schrijf 9 = 3² = (1/3)<sup>−2</sup>. Omdat het grondtal 1/3 tussen 0 en 1 ligt, keert de ongelijkheid om:</p>
+              <p>(1/3)<sup>x</sup> ≥ (1/3)<sup>−2</sup> ⇔ <strong>x ≤ −2</strong>, dus x ∈ ]−∞, −2].</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+      <section class="topic" id="s56">
+        <div class="topic-head">
+          <h3>5.6 Trendlijn bij exponentiële groei</h3>
+          <label class="done"><input type="checkbox" data-key="5.6"> geleerd</label>
+        </div>
+
+        <div class="callout uitleg">
+          <h4>Uitleg</h4>
+          <p>Bij een <strong>spreidingsdiagram</strong> van meetpunten kan je onderzoeken of er een <strong>exponentieel verband</strong> is. De grafiek die het best bij de punten past, is de <strong>trendlijn</strong> met vergelijking:</p>
+          <div class="formula">y = b · a<sup>x</sup></div>
+          <p>Hierbij is <strong>b</strong> de beginwaarde (waarde bij x = 0) en <strong>a</strong> de <strong>groeifactor</strong> per eenheid van x. Is a &gt; 1, dan stijgt de trend; is 0 &lt; a &lt; 1, dan daalt ze.</p>
+        </div>
+
+        <div class="callout stappen">
+          <h4>Stappenplan: exponentiële regressie met de rekenmachine</h4>
+          <ol>
+            <li>Voer de x-waarden en de y-waarden in via <strong>STAT → EDIT</strong>.</li>
+            <li>Kies <strong>STAT → CALC → ExpReg</strong> (exponentiële regressie).</li>
+            <li>Noteer de waarden van <strong>a</strong> en <strong>b</strong> en schrijf de vergelijking y = b · a<sup>x</sup>.</li>
+            <li>Teken de trendlijn samen met de meetpunten om te controleren of ze goed past.</li>
+            <li>Gebruik de vergelijking om waarden te <strong>voorspellen</strong> (voorzichtig buiten het meetgebied).</li>
+          </ol>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: groei</h4>
+          <p>Metingen: (0, 3), (1, 6), (2, 12), (3, 24), (4, 48). De quotiënten zijn steeds 2, dus de trendlijn is <strong>y = 3 · 2<sup>x</sup></strong>.</p>
+          <p>Voorspelling voor x = 6: y = 3 · 2⁶ = 3 · 64 = <strong>192</strong>.</p>
+        </div>
+
+        <div class="example">
+          <h4>Voorbeeld: verval</h4>
+          <p>Metingen: (0, 80), (1, 40), (2, 20), (3, 10). De waarden halveren telkens, dus de trendlijn is <strong>y = 80 · 0,5<sup>x</sup></strong>.</p>
+          <p>De <strong>halveringstijd</strong> is hier 1 (eenheid van x): na elke stap blijft de helft over.</p>
+        </div>
+
+        <div class="callout letop">
+          <h4>Let op</h4>
+          <p>Een trendlijn is een <strong>model</strong>, geen bewijs. Ze beschrijft de waargenomen punten zo goed mogelijk, maar voorspellingen ver buiten het meetgebied zijn onbetrouwbaar.</p>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 26</span> De tabel geeft een exponentiële trend: &nbsp; x: 0, 1, 2, 3 &nbsp; y: 5, 15, 45, 135. Bepaal de trendlijn en voorspel y voor x = 5.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>De quotiënten zijn 3 (15/5 = 45/15 = 135/45 = 3), dus a = 3 en b = 5.</p>
+              <p>Trendlijn: <strong>y = 5 · 3<sup>x</sup></strong>.</p>
+              <p>Voor x = 5: y = 5 · 3⁵ = 5 · 243 = <strong>1215</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <p><span class="tag">Oefening 27</span> Een radioactieve stof heeft meetwaarden (0, 64), (1, 16), (2, 4), (3, 1). Bepaal het exponentieel model en de waarde na 4 tijdseenheden.</p>
+          <details class="solution">
+            <summary>Toon oplossing</summary>
+            <div class="answer">
+              <p>Elke waarde wordt gedeeld door 4: 64 → 16 → 4 → 1. Dus a = 1/4 = 0,25 en b = 64.</p>
+              <p>Model: <strong>y = 64 · 0,25<sup>x</sup></strong>.</p>
+              <p>Na 4 eenheden: y = 64 · 0,25⁴ = 64 · 0,00390625 = <strong>0,25</strong>.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </section>
+
+    <section class="chapter" id="formuleblad">
+      <span class="chapter-label">Overzicht</span>
+      <h2>Formuleblad</h2>
+      <p class="chapter-intro">Alle formules van de drie hoofdstukken kort bij elkaar. Handig om te herhalen vlak voor het examen.</p>
+
+      <h3>Functies en kenmerken</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Onderwerp</th><th>Formule / afspraak</th></tr></thead>
+          <tbody>
+            <tr><td>Functienotatie</td><td>y = f(x); f(a) is de functiewaarde (het beeld) van a</td></tr>
+            <tr><td>Domein</td><td>alle x-waarden waarvoor f(x) bestaat</td></tr>
+            <tr><td>Bereik</td><td>alle y-waarden die f aanneemt</td></tr>
+            <tr><td>Nulwaarde</td><td>los op: f(x) = 0</td></tr>
+            <tr><td>Even functie</td><td>f(−x) = f(x) → symmetrie t.o.v. de y-as</td></tr>
+            <tr><td>Oneven functie</td><td>f(−x) = −f(x) → symmetrie t.o.v. de oorsprong</td></tr>
+            <tr><td>Periodiek</td><td>f(x + p) = f(x); p = periode</td></tr>
+            <tr><td>Verticale asymptoot</td><td>x = a</td></tr>
+            <tr><td>Horizontale asymptoot</td><td>y = b</td></tr>
+            <tr><td>Scheve asymptoot</td><td>y = ax + b</td></tr>
+            <tr><td>Domeinvoorwaarden</td><td>breuk: noemer ≠ 0 · even wortel: radicand ≥ 0 · logaritme: argument &gt; 0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Transformaties</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Functie</th><th>Transformatie</th></tr></thead>
+          <tbody>
+            <tr><td>y = f(x) + k</td><td>verticale verschuiving met k</td></tr>
+            <tr><td>y = f(x − h)</td><td>horizontale verschuiving met h</td></tr>
+            <tr><td>y = a · f(x)</td><td>verticale uitrekking met factor |a|; spiegeling x-as als a &lt; 0</td></tr>
+            <tr><td>y = f(b · x)</td><td>horizontale uitrekking met factor 1/|b|; spiegeling y-as als b &lt; 0</td></tr>
+            <tr><td>y = −f(x)</td><td>spiegeling ten opzichte van de x-as</td></tr>
+            <tr><td>y = f(−x)</td><td>spiegeling ten opzichte van de y-as</td></tr>
+            <tr><td>y = a · f(b(x − h)) + k</td><td>combinatie: eerst horizontaal, dan verticaal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Wortels en machten</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Formule</th><th>Voorwaarde</th></tr></thead>
+          <tbody>
+            <tr><td>ⁿ√a = b ⇔ bⁿ = a</td><td>n even: a ≥ 0 en b ≥ 0; n oneven: alle a</td></tr>
+            <tr><td>a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>) = (ⁿ√a)<sup>m</sup></td><td>a ≥ 0 bij even n</td></tr>
+            <tr><td>a<sup>−m/n</sup> = 1 / a<sup>m/n</sup></td><td>a ≠ 0</td></tr>
+            <tr><td>ⁿ√(a · b) = ⁿ√a · ⁿ√b</td><td>a, b ≥ 0 bij even n</td></tr>
+            <tr><td>ⁿ√(a / b) = ⁿ√a / ⁿ√b</td><td>b ≠ 0; a, b ≥ 0 bij even n</td></tr>
+            <tr><td>(ⁿ√a)ⁿ = a</td><td>—</td></tr>
+            <tr><td>ⁿ√(aⁿ) = a (n oneven); = |a| (n even)</td><td>—</td></tr>
+            <tr><td>a<sup>p</sup> · a<sup>q</sup> = a<sup>p+q</sup></td><td>—</td></tr>
+            <tr><td>(a<sup>p</sup>)<sup>q</sup> = a<sup>p·q</sup></td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Exponentiële en logaritmische functies</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Formule</th><th>Voorwaarde / opmerking</th></tr></thead>
+          <tbody>
+            <tr><td>f(x) = a<sup>x</sup></td><td>a &gt; 0, a ≠ 1; D = ℝ, B = ]0, +∞[, asymptoot y = 0</td></tr>
+            <tr><td>a<sup>x</sup> = b ⇔ x = <sup>a</sup>log b</td><td>a &gt; 0, a ≠ 1, b &gt; 0</td></tr>
+            <tr><td><sup>a</sup>log a = 1; &nbsp;<sup>a</sup>log 1 = 0</td><td>—</td></tr>
+            <tr><td><sup>a</sup>log (x · y) = <sup>a</sup>log x + <sup>a</sup>log y</td><td>x, y &gt; 0</td></tr>
+            <tr><td><sup>a</sup>log (x / y) = <sup>a</sup>log x − <sup>a</sup>log y</td><td>x, y &gt; 0</td></tr>
+            <tr><td><sup>a</sup>log (x<sup>r</sup>) = r · <sup>a</sup>log x</td><td>x &gt; 0</td></tr>
+            <tr><td><sup>a</sup>log b = log b / log a</td><td>grondtalverandering</td></tr>
+            <tr><td>f(x) = <sup>a</sup>log x</td><td>D = ]0, +∞[, B = ℝ, nulwaarde x = 1, asymptoot x = 0</td></tr>
+            <tr><td>a<sup>u</sup> = a<sup>v</sup> ⇔ u = v</td><td>a &gt; 0, a ≠ 1</td></tr>
+            <tr><td>a &gt; 1: ongelijkheid behoudt richting</td><td>0 &lt; a &lt; 1: richting keert om</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Groeimodellen</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Voorschrift</th><th>Kenmerk</th></tr></thead>
+          <tbody>
+            <tr><td>Lineair</td><td>y = a · x + b</td><td>constant verschil</td></tr>
+            <tr><td>Exponentieel</td><td>y = b · a<sup>x</sup></td><td>constant quotiënt; b = beginwaarde, a = groeifactor</td></tr>
+            <tr><td>Toename p%</td><td>a = 1 + p/100</td><td>—</td></tr>
+            <tr><td>Afname p%</td><td>a = 1 − p/100</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="chapter" id="bronnen">
+      <span class="chapter-label">Bijlagen</span>
+      <h2>Originele screenshots</h2>
+      <p class="chapter-intro">Alle 35 schermafbeeldingen waarop deze samenvatting gebaseerd is. Klik op een afbeelding om ze op volledig formaat te openen.</p>
+      <div class="gallery">
+        <a href="Screenshot_20261206_232153_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232153_Brave.jpg" alt="Screenshot 1" loading="lazy"><figcaption>Bron 01</figcaption></figure></a>
+        <a href="Screenshot_20261206_232157_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232157_Brave.jpg" alt="Screenshot 2" loading="lazy"><figcaption>Bron 02</figcaption></figure></a>
+        <a href="Screenshot_20261206_232204_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232204_Brave.jpg" alt="Screenshot 3" loading="lazy"><figcaption>Bron 03</figcaption></figure></a>
+        <a href="Screenshot_20261206_232207_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232207_Brave.jpg" alt="Screenshot 4" loading="lazy"><figcaption>Bron 04</figcaption></figure></a>
+        <a href="Screenshot_20261206_232211_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232211_Brave.jpg" alt="Screenshot 5" loading="lazy"><figcaption>Bron 05</figcaption></figure></a>
+        <a href="Screenshot_20261206_232216_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232216_Brave.jpg" alt="Screenshot 6" loading="lazy"><figcaption>Bron 06</figcaption></figure></a>
+        <a href="Screenshot_20261206_232223_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232223_Brave.jpg" alt="Screenshot 7" loading="lazy"><figcaption>Bron 07</figcaption></figure></a>
+        <a href="Screenshot_20261206_232227_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232227_Brave.jpg" alt="Screenshot 8" loading="lazy"><figcaption>Bron 08</figcaption></figure></a>
+        <a href="Screenshot_20261206_232238_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232238_Brave.jpg" alt="Screenshot 9" loading="lazy"><figcaption>Bron 09</figcaption></figure></a>
+        <a href="Screenshot_20261206_232250_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232250_Brave.jpg" alt="Screenshot 10" loading="lazy"><figcaption>Bron 10</figcaption></figure></a>
+        <a href="Screenshot_20261206_232257_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232257_Brave.jpg" alt="Screenshot 11" loading="lazy"><figcaption>Bron 11</figcaption></figure></a>
+        <a href="Screenshot_20261206_232306_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232306_Brave.jpg" alt="Screenshot 12" loading="lazy"><figcaption>Bron 12</figcaption></figure></a>
+        <a href="Screenshot_20261206_232324_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232324_Brave.jpg" alt="Screenshot 13" loading="lazy"><figcaption>Bron 13</figcaption></figure></a>
+        <a href="Screenshot_20261206_232332_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232332_Brave.jpg" alt="Screenshot 14" loading="lazy"><figcaption>Bron 14</figcaption></figure></a>
+        <a href="Screenshot_20261206_232343_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232343_Brave.jpg" alt="Screenshot 15" loading="lazy"><figcaption>Bron 15</figcaption></figure></a>
+        <a href="Screenshot_20261206_232408_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232408_Brave.jpg" alt="Screenshot 16" loading="lazy"><figcaption>Bron 16</figcaption></figure></a>
+        <a href="Screenshot_20261206_232414_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232414_Brave.jpg" alt="Screenshot 17" loading="lazy"><figcaption>Bron 17</figcaption></figure></a>
+        <a href="Screenshot_20261206_232419_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232419_Brave.jpg" alt="Screenshot 18" loading="lazy"><figcaption>Bron 18</figcaption></figure></a>
+        <a href="Screenshot_20261206_232425_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232425_Brave.jpg" alt="Screenshot 19" loading="lazy"><figcaption>Bron 19</figcaption></figure></a>
+        <a href="Screenshot_20261206_232428_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232428_Brave.jpg" alt="Screenshot 20" loading="lazy"><figcaption>Bron 20</figcaption></figure></a>
+        <a href="Screenshot_20261206_232510_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232510_Brave.jpg" alt="Screenshot 21" loading="lazy"><figcaption>Bron 21</figcaption></figure></a>
+        <a href="Screenshot_20261206_232515_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232515_Brave.jpg" alt="Screenshot 22" loading="lazy"><figcaption>Bron 22</figcaption></figure></a>
+        <a href="Screenshot_20261206_232522_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232522_Brave.jpg" alt="Screenshot 23" loading="lazy"><figcaption>Bron 23</figcaption></figure></a>
+        <a href="Screenshot_20261206_232527_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232527_Brave.jpg" alt="Screenshot 24" loading="lazy"><figcaption>Bron 24</figcaption></figure></a>
+        <a href="Screenshot_20261206_232533_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232533_Brave.jpg" alt="Screenshot 25" loading="lazy"><figcaption>Bron 25</figcaption></figure></a>
+        <a href="Screenshot_20261206_232538_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232538_Brave.jpg" alt="Screenshot 26" loading="lazy"><figcaption>Bron 26</figcaption></figure></a>
+        <a href="Screenshot_20261206_232543_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232543_Brave.jpg" alt="Screenshot 27" loading="lazy"><figcaption>Bron 27</figcaption></figure></a>
+        <a href="Screenshot_20261206_232549_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232549_Brave.jpg" alt="Screenshot 28" loading="lazy"><figcaption>Bron 28</figcaption></figure></a>
+        <a href="Screenshot_20261206_232557_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232557_Brave.jpg" alt="Screenshot 29" loading="lazy"><figcaption>Bron 29</figcaption></figure></a>
+        <a href="Screenshot_20261206_232603_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232603_Brave.jpg" alt="Screenshot 30" loading="lazy"><figcaption>Bron 30</figcaption></figure></a>
+        <a href="Screenshot_20261206_232608_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232608_Brave.jpg" alt="Screenshot 31" loading="lazy"><figcaption>Bron 31</figcaption></figure></a>
+        <a href="Screenshot_20261206_232621_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232621_Brave.jpg" alt="Screenshot 32" loading="lazy"><figcaption>Bron 32</figcaption></figure></a>
+        <a href="Screenshot_20261206_232624_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232624_Brave.jpg" alt="Screenshot 33" loading="lazy"><figcaption>Bron 33</figcaption></figure></a>
+        <a href="Screenshot_20261206_232630_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232630_Brave.jpg" alt="Screenshot 34" loading="lazy"><figcaption>Bron 34</figcaption></figure></a>
+        <a href="Screenshot_20261206_232644_Brave.jpg" target="_blank" rel="noopener"><figure><img src="Screenshot_20261206_232644_Brave.jpg" alt="Screenshot 35" loading="lazy"><figcaption>Bron 35</figcaption></figure></a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Samenvatting gemaakt op basis van de screenshots van het handboek (Plantyn). Controleer steeds de oefeningen in je eigen boek.</p>
+</footer>
+
+<a class="toplink" href="#top" aria-label="Naar boven">↑</a>
+
+<script>
+  const boxes = Array.from(document.querySelectorAll('.done input'));
+  const bar = document.getElementById('progressBar');
+  const text = document.getElementById('progressText');
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('wiskunde-progress') || '{}'); } catch (e) { saved = {}; }
+  function updateProgress(){
+    const done = boxes.filter(b => b.checked).length;
+    const pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    if (bar) bar.value = pct;
+    if (text) text.textContent = pct + '% geleerd (' + done + '/' + boxes.length + ')';
+  }
+  boxes.forEach(b => {
+    b.checked = !!saved[b.dataset.key];
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem('wiskunde-progress', JSON.stringify(saved)); } catch (e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  const toggle = document.getElementById('toggleSolutions');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const all = Array.from(document.querySelectorAll('details.solution'));
+      const anyClosed = all.some(d => !d.open);
+      all.forEach(d => { d.open = anyClosed; });
+      toggle.textContent = anyClosed ? 'Alle oplossingen sluiten' : 'Alle oplossingen tonen';
+    });
+  }
+
+  const reset = document.getElementById('resetProgress');
+  if (reset) {
+    reset.addEventListener('click', () => {
+      saved = {};
+      boxes.forEach(b => { b.checked = false; });
+      try { localStorage.removeItem('wiskunde-progress'); } catch (e) {}
+      updateProgress();
+    });
+  }
+
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    targets.forEach(t => io.observe(t));
+  }
+</script>
+</body>
+</html>
